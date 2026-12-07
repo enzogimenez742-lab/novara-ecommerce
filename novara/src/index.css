@@ -6,11 +6,26 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Las anclas (#contenido, #reseñas-titulo) no deben quedar debajo del header fijo. */
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     @apply bg-neutral-50 text-ink-900 antialiased;
     font-family: 'Inter', system-ui, sans-serif;
+    /* Evita que un desborde lateral inesperado permita desplazar la página hacia los costados. */
+    overflow-x: hidden;
+  }
+
+  /* En móviles, iOS hace zoom automático al enfocar campos con texto menor a 16px.
+     Subimos el tamaño de los controles de formulario solo en pantallas chicas. */
+  /* !important: las utilidades text-sm de los componentes tienen más especificidad que un selector de elemento. */
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   h1,

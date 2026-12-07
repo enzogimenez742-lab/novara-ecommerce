@@ -127,12 +127,12 @@ export function CheckoutPage() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-24 pt-10">
-      <h1 className="font-display text-4xl font-extrabold tracking-tight">Finalizar compra</h1>
+    <section className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 md:pt-10">
+      <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Finalizar compra</h1>
       <p className="mt-2 text-sm text-ink-500">Demo: el pago se simula y no se realiza ningún cobro.</p>
 
-      <form onSubmit={onSubmit} noValidate className="mt-10 grid gap-10 lg:grid-cols-[1fr_380px]">
-        <div className="flex flex-col gap-10">
+      <form onSubmit={onSubmit} noValidate className="mt-6 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-[1fr_380px] lg:gap-10">
+        <div className="flex flex-col gap-6 md:gap-10">
           <fieldset className="rounded-3xl border border-neutral-200 bg-white p-6 md:p-8">
             <legend className="px-2 font-display text-xl font-bold">1. Datos del comprador</legend>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">

@@ -58,15 +58,15 @@ export function CatalogPage() {
   const filtersProps = { query, onChange: update, counts };
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-24 pt-10">
-      <nav aria-label="Migas de pan" className="mb-6 text-xs text-ink-500">
+    <section className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 md:pt-10">
+      <nav aria-label="Migas de pan" className="mb-4 text-xs text-ink-500 md:mb-6">
         <Link to="/" className="hover:text-violet-700">Inicio</Link> <span aria-hidden>/</span>{' '}
         <span className="text-ink-900">{categoryName ?? 'Catálogo'}</span>
       </nav>
 
-      <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <header className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="font-display text-4xl font-extrabold tracking-tight">{categoryName ?? 'Catálogo'}</h1>
+          <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{categoryName ?? 'Catálogo'}</h1>
           <p className="mt-2 text-sm text-ink-500" aria-live="polite">
             {loading ? 'Actualizando resultados…' : `${result.total} ${result.total === 1 ? 'producto' : 'productos'}`}
           </p>
@@ -101,16 +101,16 @@ export function CatalogPage() {
         </ul>
       )}
 
-      <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[240px_1fr] lg:gap-10">
         <div className="hidden lg:block">
           <CatalogFilters {...filtersProps} />
         </div>
 
         <div>
           {loading ? (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-label="Cargando productos">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3" aria-label="Cargando productos">
               {Array.from({ length: PAGE_SIZE / 2 }).map((_, i) => (
-                <Skeleton key={i} className="h-80" />
+                <Skeleton key={i} className="h-64 sm:h-80" />
               ))}
             </div>
           ) : result.items.length === 0 ? (
@@ -122,7 +122,7 @@ export function CatalogPage() {
             />
           ) : (
             <>
-              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3">
                 {result.items.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}

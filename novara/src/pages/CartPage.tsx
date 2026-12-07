@@ -50,8 +50,8 @@ export function CartPage() {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-24 pt-10">
-      <h1 className="font-display text-4xl font-extrabold tracking-tight">Tu carrito</h1>
+    <section className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 md:pt-10">
+      <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Tu carrito</h1>
       <p className="mt-2 text-sm text-ink-500">{view.itemCount} {view.itemCount === 1 ? 'producto' : 'productos'}</p>
 
       {view.removedLines > 0 && (
@@ -61,20 +61,20 @@ export function CartPage() {
         </div>
       )}
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_380px]">
+      <div className="mt-6 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-[1fr_380px] lg:gap-10">
         <ul className="flex flex-col divide-y divide-neutral-200 rounded-3xl border border-neutral-200 bg-white">
           {view.priced.map((p) => {
             const key = cartKey(p.line.productId, p.line.variantId);
             const variantLabel = p.product.variants.find((v) => v.id === p.line.variantId)?.label;
             return (
-              <li key={key} className="flex gap-5 p-5">
+              <li key={key} className="flex gap-4 p-4 sm:gap-5 sm:p-5">
                 <Link to={`/producto/${p.product.slug}`} className="shrink-0" tabIndex={-1} aria-hidden>
-                  <ProductImage product={p.product} className="h-24 w-24 rounded-2xl" />
+                  <ProductImage product={p.product} className="h-20 w-20 rounded-2xl sm:h-24 sm:w-24" />
                 </Link>
-                <div className="flex flex-1 flex-col gap-2">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <Link to={`/producto/${p.product.slug}`} className="font-display text-lg font-bold hover:text-violet-700">{p.product.name}</Link>
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <div className="flex items-start justify-between gap-2 sm:gap-4">
+                    <div className="min-w-0">
+                      <Link to={`/producto/${p.product.slug}`} className="font-display text-base font-bold leading-snug hover:text-violet-700 sm:text-lg">{p.product.name}</Link>
                       <p className="text-xs text-ink-500">{variantLabel} · {currency.format(p.unitPrice)} c/u</p>
                     </div>
                     <button

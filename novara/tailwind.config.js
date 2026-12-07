@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  // Los efectos hover solo se aplican en dispositivos con puntero; en táctiles no quedan "pegados" tras un toque.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

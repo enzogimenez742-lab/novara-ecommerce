@@ -47,7 +47,7 @@ export function Header() {
   return (
     <header className={cn('sticky top-0 z-40 bg-white/90 backdrop-blur-md transition-shadow', scrolled && 'shadow-card')}>
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
-        <button type="button" onClick={() => setMenuOpen((v) => !v)} aria-expanded={menuOpen} aria-controls="mobile-nav" aria-label="Abrir menú" className="rounded-full p-2 hover:bg-neutral-100 lg:hidden">
+        <button type="button" onClick={() => setMenuOpen((v) => !v)} aria-expanded={menuOpen} aria-controls="mobile-nav" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} className="rounded-full p-2.5 hover:bg-neutral-100 lg:hidden">
           {menuOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
         </button>
 
@@ -115,13 +115,33 @@ export function Header() {
         <SearchBox />
       </div>
 
-      <div id="mobile-nav" className={cn('overflow-hidden border-t border-neutral-100 bg-white transition-all duration-300 lg:hidden', menuOpen ? 'max-h-96' : 'max-h-0 border-0')}>
-        <nav aria-label="Móvil" className="flex flex-col px-4 py-4">
+      <div
+        id="mobile-nav"
+        className={cn(
+          'overflow-hidden border-t border-neutral-100 bg-white transition-all duration-300 lg:hidden',
+          menuOpen ? 'max-h-[80dvh] overflow-y-auto' : 'invisible max-h-0 border-0',
+        )}
+      >
+        <nav aria-label="Móvil" className="flex flex-col px-4 py-3">
           {NAV.map((n) => (
-            <Link key={n.label} to={n.to} className="py-3 font-display text-lg font-semibold">
+            <Link key={n.label} to={n.to} className="rounded-xl px-2 py-3 font-display text-lg font-semibold hover:bg-neutral-50">
               {n.label}
             </Link>
           ))}
+          <div className="mt-2 grid grid-cols-2 gap-2 border-t border-neutral-100 pt-3">
+            <Link to="/favoritos" className="rounded-xl bg-neutral-50 px-3 py-3 text-center text-sm font-medium text-ink-700">
+              Favoritos ({favCount})
+            </Link>
+            {user ? (
+              <Link to="/cuenta" className="rounded-xl bg-neutral-50 px-3 py-3 text-center text-sm font-medium text-ink-700">
+                Mi cuenta
+              </Link>
+            ) : (
+              <Link to="/ingresar" className="rounded-xl bg-violet-600 px-3 py-3 text-center text-sm font-medium text-white">
+                Ingresar
+              </Link>
+            )}
+          </div>
         </nav>
       </div>
     </header>

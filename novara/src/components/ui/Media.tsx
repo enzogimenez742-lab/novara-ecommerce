@@ -41,11 +41,11 @@ export function Stars({ value, count, size = 'sm' }: { value: number; count?: nu
   );
 }
 
-export function Price({ value, compareAt, className }: { value: number; compareAt?: number; className?: string }) {
+export function Price({ value, compareAt, className, compact = false }: { value: number; compareAt?: number; className?: string; compact?: boolean }) {
   const discount = compareAt && compareAt > value ? Math.round((1 - value / compareAt) * 100) : null;
   return (
-    <div className={cn('flex flex-wrap items-baseline gap-2', className)}>
-      <span className="font-display text-xl font-bold text-ink-900">{currency.format(value)}</span>
+    <div className={cn('flex flex-wrap items-baseline gap-x-2 gap-y-1', className)}>
+      <span className={cn('font-display font-bold text-ink-900', compact ? 'text-base sm:text-xl' : 'text-xl')}>{currency.format(value)}</span>
       {compareAt && compareAt > value && (
         <>
           <span className="text-sm text-ink-400 line-through">{currency.format(compareAt)}</span>
@@ -91,7 +91,7 @@ export function Pagination({ page, totalPages, onChange }: { page: number; total
             onClick={() => onChange(p)}
             aria-current={p === page ? 'page' : undefined}
             className={cn(
-              'h-9 min-w-9 rounded-full px-3 text-sm transition',
+              'h-10 min-w-10 rounded-full px-3 text-sm transition sm:h-9 sm:min-w-9',
               p === page ? 'bg-violet-600 text-white' : 'hover:bg-neutral-100',
             )}
           >
