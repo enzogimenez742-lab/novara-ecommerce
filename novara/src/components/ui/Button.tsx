@@ -20,8 +20,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-xs',
-  md: 'px-5 py-2.5 text-sm',
+  sm: 'min-h-[44px] px-4 py-2 text-sm md:min-h-0 md:px-3 md:py-1.5 md:text-xs',
+  md: 'min-h-[44px] px-5 py-2.5 text-sm md:min-h-0',
   lg: 'px-7 py-3.5 text-base',
 };
 

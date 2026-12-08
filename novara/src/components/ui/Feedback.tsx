@@ -17,7 +17,7 @@ function ToastItem({ toast }: { toast: Toast }) {
   return (
     <div
       role={toast.variant === 'error' ? 'alert' : 'status'}
-      className="pointer-events-auto flex w-full items-start gap-3 rounded-2xl border border-neutral-200 bg-white p-4 shadow-lift animate-slide-in sm:max-w-sm"
+      className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border border-neutral-200 bg-white p-4 shadow-lift animate-slide-in"
     >
       <Icon className={cn('mt-0.5 h-5 w-5 shrink-0', tones[toast.variant])} aria-hidden />
       <div className="flex-1">
@@ -35,8 +35,7 @@ function ToastItem({ toast }: { toast: Toast }) {
 export function ToastViewport() {
   const toasts = useToasts((s) => s.toasts);
   return (
-    // En móvil ocupan el ancho disponible y quedan por encima de la barra de compra fija.
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 z-[80] flex flex-col items-stretch gap-3 sm:inset-x-auto sm:bottom-8 sm:right-8 sm:items-end">
+    <div aria-live="polite" className="pointer-events-none fixed bottom-6 right-4 z-[80] flex flex-col items-end gap-3 sm:right-8">
       {toasts.map((t) => (
         <ToastItem key={t.id} toast={t} />
       ))}

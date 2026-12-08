@@ -15,7 +15,7 @@ interface Props {
 const toggleIn = <T,>(list: T[], value: T): T[] => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
 const RATINGS = [4, 3, 2] as const;
-const inputClass = 'w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30';
+const inputClass = 'w-full rounded-xl border border-neutral-300 px-3 py-3 text-sm focus:border-violet-500 sm:py-2 focus:outline-none focus:ring-2 focus:ring-violet-500/30';
 
 export function CatalogFilters({ query, onChange, counts }: Props) {
   const [min, setMin] = useState(query.min?.toString() ?? '');
@@ -143,7 +143,7 @@ export function CatalogFilters({ query, onChange, counts }: Props) {
               aria-pressed={query.minRating === r}
               onClick={() => onChange({ minRating: query.minRating === r ? 0 : r, page: 1 })}
               className={cn(
-                'flex items-center gap-2 rounded-xl px-3 py-2 text-sm transition',
+                'flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-sm transition',
                 query.minRating === r ? 'bg-violet-50 text-violet-800 ring-1 ring-violet-300' : 'hover:bg-neutral-100',
               )}
             >

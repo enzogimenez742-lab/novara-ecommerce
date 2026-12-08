@@ -107,34 +107,7 @@ export function OrdersAdmin() {
       {rows.length === 0 ? (
         <EmptyState title="Ningún pedido coincide" description="Cambiá el filtro o el término de búsqueda." />
       ) : (
-        <>
-          {/* Móvil: una tarjeta por pedido, sin scroll horizontal. */}
-          <ul className="flex flex-col gap-3 md:hidden" aria-label="Pedidos">
-            {rows.map((o) => (
-              <li key={o.id} className="rounded-2xl border border-neutral-200 bg-white p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="font-mono text-xs font-semibold">{o.number}</p>
-                    <p className="text-xs text-ink-500">{formatDateTime(o.createdAt)}</p>
-                  </div>
-                  <OrderStatusBadge status={o.status} />
-                </div>
-                <div className="mt-3 min-w-0">
-                  <p className="truncate font-medium">{o.customerName}</p>
-                  <p className="truncate text-xs text-ink-500">{o.email}</p>
-                </div>
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-neutral-100 pt-4">
-                  <div>
-                    <p className="text-xs text-ink-500">{o.deliveryMethod === 'retiro' ? 'Retiro' : o.deliveryMethod === 'express' ? 'Express' : 'Estándar'}</p>
-                    <p className="font-semibold">{currency.format(o.total)}</p>
-                  </div>
-                  <Button size="sm" variant="secondary" onClick={() => setOpenId(o.id)}>Gestionar</Button>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <div className="hidden overflow-x-auto rounded-3xl border border-neutral-200 bg-white md:block">
+        <div className="overflow-x-auto rounded-3xl border border-neutral-200 bg-white">
           <table className="w-full min-w-[760px] text-left text-sm">
             <caption className="sr-only">Pedidos</caption>
             <thead className="bg-neutral-50 text-[11px] uppercase tracking-wide text-ink-500">
@@ -168,8 +141,7 @@ export function OrdersAdmin() {
               ))}
             </tbody>
           </table>
-          </div>
-        </>
+        </div>
       )}
 
       <Modal open={!!open} onClose={() => setOpenId(null)} title={open ? `Pedido ${open.number}` : ''} size="lg">

@@ -59,9 +59,9 @@ export function AccountLayout() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_1fr] lg:gap-10">
-        <nav aria-label="Secciones de la cuenta" className="-mx-4 sm:mx-0">
-          <ul className="flex gap-2 overflow-x-auto px-4 pb-1 sm:px-0 lg:flex-col">
+      <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
+        <nav aria-label="Secciones de la cuenta">
+          <ul className="flex gap-2 overflow-x-auto lg:flex-col">
             {links.map((l) => (
               <li key={l.to}>
                 <NavLink

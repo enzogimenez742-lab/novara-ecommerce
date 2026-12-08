@@ -5,7 +5,7 @@ import { CATEGORIES } from '@/data/seed';
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-neutral-200 bg-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 md:grid-cols-4 md:gap-12 md:py-16">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-4">
         <div>
           <p className="font-display text-2xl font-extrabold text-violet-700">NOVARA</p>
           <p className="mt-4 text-sm leading-relaxed text-ink-500">Tecnología, accesorios y electrónica premium seleccionados con criterio.</p>

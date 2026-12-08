@@ -62,14 +62,14 @@ export function ReviewsSection({ productId }: { productId: string }) {
   };
 
   return (
-    <section aria-labelledby="reseñas-titulo" className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+    <section aria-labelledby="reseñas-titulo" className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
       <div>
         <h2 id="reseñas-titulo" className="font-display text-2xl font-bold">Valoraciones</h2>
         {summary.count === 0 ? (
           <p className="mt-2 text-sm text-ink-500">Todavía no hay valoraciones para este producto.</p>
         ) : (
           <div className="mt-3 flex items-center gap-4">
-            <p className="font-display text-4xl font-extrabold sm:text-5xl">{summary.average.toFixed(1)}</p>
+            <p className="font-display text-5xl font-extrabold">{summary.average.toFixed(1)}</p>
             <div>
               <Stars value={summary.average} size="md" />
               <p className="text-sm text-ink-500">{summary.count} {summary.count === 1 ? 'opinión' : 'opiniones'}</p>
@@ -77,7 +77,7 @@ export function ReviewsSection({ productId }: { productId: string }) {
           </div>
         )}
 
-        <form onSubmit={onSubmit} noValidate className="mt-8 flex flex-col gap-5 rounded-3xl border border-neutral-200 bg-white p-5 sm:p-6 md:mt-10">
+        <form onSubmit={onSubmit} noValidate className="mt-10 flex flex-col gap-5 rounded-3xl border border-neutral-200 bg-white p-6">
           <p className="font-semibold">Dejá tu valoración</p>
           {alreadyReviewed ? (
             <p className="text-sm text-ink-500">Ya valoraste este producto. ¡Gracias!</p>
@@ -94,7 +94,7 @@ export function ReviewsSection({ productId }: { productId: string }) {
                       aria-checked={rating === n}
                       aria-label={`${n} ${n === 1 ? 'estrella' : 'estrellas'}`}
                       onClick={() => setRating(n)}
-                      className={`-m-1 p-1 text-3xl leading-none transition hover:scale-110 sm:text-2xl ${n <= rating ? 'text-amber-400' : 'text-neutral-300'}`}
+                      className={`text-2xl transition hover:scale-110 ${n <= rating ? 'text-amber-400' : 'text-neutral-300'}`}
                     >
                       ★
                     </button>

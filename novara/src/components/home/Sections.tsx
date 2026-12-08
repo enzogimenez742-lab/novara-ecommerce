@@ -17,13 +17,13 @@ const CATEGORY_ICONS: Record<CategoryId, ReactNode> = {
 
 export function SectionHeader({ eyebrow, title, linkTo, linkLabel }: { eyebrow: string; title: string; linkTo?: string; linkLabel?: string }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-10">
+    <div className="mb-10 flex items-end justify-between gap-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-600">{eyebrow}</p>
-        <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">{title}</h2>
+        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight md:text-4xl">{title}</h2>
       </div>
       {linkTo && (
-        <Link to={linkTo} className="inline-flex items-center gap-1.5 text-sm font-medium text-violet-700 hover:gap-2.5">
+        <Link to={linkTo} className="hidden items-center gap-1.5 text-sm font-medium text-violet-700 hover:gap-2.5 sm:inline-flex">
           {linkLabel ?? 'Ver todo'} <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       )}
@@ -34,20 +34,20 @@ export function SectionHeader({ eyebrow, title, linkTo, linkLabel }: { eyebrow: 
 export function CategoryGrid() {
   const products = useDb((s) => s.products);
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
       {CATEGORIES.map((c) => {
         const count = products.filter((p) => p.category === c.id && !p.archived).length;
         return (
           <Link
             key={c.id}
             to={`/catalogo?categoria=${c.id}`}
-            className="group flex flex-col gap-3 rounded-2xl border border-neutral-200 bg-white p-4 transition hover:border-violet-300 hover:shadow-card sm:gap-4 sm:rounded-3xl sm:p-6"
+            className="group flex flex-col gap-4 rounded-3xl border border-neutral-200 bg-white p-6 transition hover:border-violet-300 hover:shadow-card"
           >
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-violet-50 text-violet-600 transition group-hover:bg-violet-600 group-hover:text-white">
               {CATEGORY_ICONS[c.id]}
             </span>
             <div>
-              <p className="font-display text-base font-bold sm:text-lg">{c.name}</p>
+              <p className="font-display text-lg font-bold">{c.name}</p>
               <p className="text-xs text-ink-500">{count} productos</p>
             </div>
           </Link>
@@ -62,7 +62,7 @@ export function ProductRail({ products }: { products: Product[] }) {
     return <p className="rounded-3xl border border-dashed border-neutral-300 py-12 text-center text-sm text-ink-500">Todavía no hay productos en esta selección.</p>;
   }
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />
       ))}

@@ -29,7 +29,7 @@ export function RevenueChart({ data }: { data: DayPoint[] }) {
           const x = pad + i * barW + barW * 0.15;
           const y = height - pad - h;
           return (
-            <g key={d.date} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onPointerDown={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} tabIndex={0} aria-label={`${d.date}: ${currency.format(d.revenue)}, ${d.orders} pedidos`}>
+            <g key={d.date} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} tabIndex={0} aria-label={`${d.date}: ${currency.format(d.revenue)}, ${d.orders} pedidos`}>
               <rect x={pad + i * barW} y={pad} width={barW} height={height - pad * 2} fill="transparent" />
               <rect
                 x={x}

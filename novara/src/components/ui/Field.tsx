@@ -117,14 +117,14 @@ export function Checkbox({ label, checked, onChange, id, disabled }: { label: Re
   const auto = useId();
   const cid = id ?? auto;
   return (
-    <label htmlFor={cid} className="flex cursor-pointer items-start gap-3 text-sm text-ink-700">
+    <label htmlFor={cid} className="flex cursor-pointer items-start gap-3 py-1.5 text-sm text-ink-700">
       <input
         id={cid}
         type="checkbox"
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 rounded border-neutral-300 accent-violet-600"
+        className="mt-0.5 h-5 w-5 rounded border-neutral-300 accent-violet-600 sm:h-4 sm:w-4"
       />
       <span>{label}</span>
     </label>

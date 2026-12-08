@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Minus, Plus, ShoppingBag, Truck, Zap } from 'lucide-react';
 import { useDb } from '@/store/db';
 import { useCart, useToasts } from '@/store/client';
+import { MobileBuyBar } from '@/components/product/MobileBuyBar';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { ProductGallery } from '@/components/product/ProductGallery';
 import { ReviewsSection } from '@/components/product/ReviewsSection';
@@ -68,8 +69,8 @@ export function ProductPage() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-32 pt-6 sm:px-6 md:pt-10 lg:pb-24">
-      <nav aria-label="Migas de pan" className="mb-5 overflow-hidden text-ellipsis whitespace-nowrap text-xs text-ink-500 md:mb-8">
+    <section className="mx-auto max-w-7xl px-6 pb-24 pt-10">
+      <nav aria-label="Migas de pan" className="mb-8 text-xs text-ink-500">
         <Link to="/" className="hover:text-violet-700">Inicio</Link> <span aria-hidden>/</span>{' '}
         <Link to={`/catalogo?categoria=${product.category}`} className="hover:text-violet-700">
           {CATEGORIES.find((c) => c.id === product.category)?.name}
@@ -78,16 +79,16 @@ export function ProductPage() {
         <span className="text-ink-900">{product.name}</span>
       </nav>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
         <ProductGallery product={product} />
 
-        <div className="flex flex-col gap-5 md:gap-6">
+        <div className="flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-2">
             <Badge>{product.brand}</Badge>
             {product.offer && <Badge tone="violet">Oferta</Badge>}
           </div>
           <div className="flex items-start justify-between gap-4">
-            <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{product.name}</h1>
+            <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight">{product.name}</h1>
             <FavoriteButton productId={product.id} name={product.name} className="border border-neutral-200" />
           </div>
           <div className="flex items-center gap-3">
@@ -131,7 +132,7 @@ export function ProductPage() {
             </fieldset>
           )}
 
-          <div className="flex flex-col gap-4 rounded-3xl border border-neutral-200 bg-white p-5 sm:p-6">
+          <div className="flex flex-col gap-4 rounded-3xl border border-neutral-200 bg-white p-6">
             <p className={cn('text-sm font-medium', stock === 0 ? 'text-red-600' : stock <= 5 ? 'text-amber-700' : 'text-emerald-700')} aria-live="polite">
               {stock === 0 ? 'Sin stock por el momento' : stock <= 5 ? `¡Últimas ${stock} unidades!` : `En stock · ${stock} disponibles`}
             </p>
@@ -146,7 +147,7 @@ export function ProductPage() {
                   <Plus className="h-4 w-4" aria-hidden />
                 </button>
               </div>
-              <Button size="lg" className="flex-1" disabled={stock === 0} onClick={() => add(false)}>
+              <Button id="btn-agregar" size="lg" className="flex-1" disabled={stock === 0} onClick={() => add(false)}>
                 <ShoppingBag className="h-4 w-4" aria-hidden /> Agregar al carrito
               </Button>
             </div>
@@ -159,7 +160,7 @@ export function ProductPage() {
             {totalStock(product) !== stock && <p className="text-xs text-ink-400">El stock es por variante.</p>}
           </div>
 
-          <dl className="grid grid-cols-1 gap-x-6 gap-y-4 border-t border-neutral-200 pt-6 text-sm sm:grid-cols-2">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-neutral-200 pt-6 text-sm">
             {Object.entries(product.specs).map(([k, v]) => (
               <div key={k}>
                 <dt className="text-xs uppercase tracking-wide text-ink-400">{k}</dt>
@@ -170,33 +171,21 @@ export function ProductPage() {
         </div>
       </div>
 
-      <div className="mt-14 md:mt-24">
+      <div className="mt-24">
         <ReviewsSection productId={product.id} />
       </div>
 
       {related.length > 0 && (
-        <div className="mt-14 md:mt-24">
+        <div className="mt-24">
           <SectionHeader eyebrow="Te puede interesar" title="Productos relacionados" />
-          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
         </div>
       )}
-
-      {/* Barra de compra fija: solo en móvil y tablet, para comprar sin volver a buscar el botón. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-lift backdrop-blur-md lg:hidden">
-        <div className="mx-auto flex max-w-7xl items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs text-ink-500">{selected.label}</p>
-            <p className="font-display text-lg font-bold leading-tight text-ink-900">{currency.format(price)}</p>
-          </div>
-          <Button size="md" className="shrink-0" disabled={stock === 0} onClick={() => add(false)}>
-            <ShoppingBag className="h-4 w-4" aria-hidden /> {stock === 0 ? 'Sin stock' : 'Agregar'}
-          </Button>
-        </div>
-      </div>
+      <MobileBuyBar price={price} disabled={stock === 0} onAdd={() => add(false)} />
     </section>
   );
 }

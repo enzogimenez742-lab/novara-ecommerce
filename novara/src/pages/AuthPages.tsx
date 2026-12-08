@@ -11,12 +11,12 @@ import { DEMO_ACCOUNTS } from '@/data/accounts';
 
 function AuthShell({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer: ReactNode }) {
   return (
-    <section className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-8 sm:px-6 md:min-h-[70vh] md:grid-cols-2 md:gap-12 md:py-16">
+    <section className="mx-auto grid min-h-[70vh] max-w-5xl items-center gap-12 px-6 py-16 md:grid-cols-2">
       <div className="hidden md:block">
         <p className="font-display text-6xl font-extrabold leading-none text-violet-600">NOVARA</p>
         <p className="mt-6 max-w-sm text-ink-500">Guardá tus direcciones, seguí tus pedidos y encontrá tus favoritos en un solo lugar.</p>
       </div>
-      <div className="mx-auto w-full max-w-md rounded-[2rem] border border-neutral-200 bg-white p-6 shadow-card sm:p-8 md:max-w-none md:p-10">
+      <div className="rounded-[2rem] border border-neutral-200 bg-white p-8 shadow-card md:p-10">
         <h1 className="font-display text-3xl font-extrabold">{title}</h1>
         <p className="mt-2 text-sm text-ink-500">{subtitle}</p>
         <div className="mt-8">{children}</div>

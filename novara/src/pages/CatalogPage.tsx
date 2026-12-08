@@ -58,13 +58,13 @@ export function CatalogPage() {
   const filtersProps = { query, onChange: update, counts };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 md:pt-10">
-      <nav aria-label="Migas de pan" className="mb-4 text-xs text-ink-500 md:mb-6">
+    <section className="mx-auto max-w-7xl px-4 pb-24 pt-8 sm:px-6 sm:pt-10">
+      <nav aria-label="Migas de pan" className="mb-6 text-xs text-ink-500">
         <Link to="/" className="hover:text-violet-700">Inicio</Link> <span aria-hidden>/</span>{' '}
         <span className="text-ink-900">{categoryName ?? 'Catálogo'}</span>
       </nav>
 
-      <header className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:items-end md:justify-between">
+      <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{categoryName ?? 'Catálogo'}</h1>
           <p className="mt-2 text-sm text-ink-500" aria-live="polite">
@@ -80,7 +80,7 @@ export function CatalogPage() {
             id="orden"
             value={query.sort}
             onChange={(e) => update({ sort: e.target.value as CatalogQuery['sort'], page: 1 })}
-            className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
+            className="min-h-[44px] rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
           >
             {SORT_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>{o.label}</option>
@@ -93,7 +93,7 @@ export function CatalogPage() {
         <ul className="mb-8 flex flex-wrap gap-2" aria-label="Filtros activos">
           {activeChips.map((chip) => (
             <li key={chip.label}>
-              <button type="button" onClick={chip.remove} className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-800 hover:bg-violet-100">
+              <button type="button" onClick={chip.remove} className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 min-h-[40px] px-4 py-2 text-xs font-medium text-violet-800 hover:bg-violet-100">
                 {chip.label} <X className="h-3 w-3" aria-hidden /> <span className="sr-only">Quitar filtro</span>
               </button>
             </li>
@@ -101,16 +101,16 @@ export function CatalogPage() {
         </ul>
       )}
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[240px_1fr] lg:gap-10">
+      <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
         <div className="hidden lg:block">
           <CatalogFilters {...filtersProps} />
         </div>
 
         <div>
           {loading ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3" aria-label="Cargando productos">
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-label="Cargando productos">
               {Array.from({ length: PAGE_SIZE / 2 }).map((_, i) => (
-                <Skeleton key={i} className="h-64 sm:h-80" />
+                <Skeleton key={i} className="h-80" />
               ))}
             </div>
           ) : result.items.length === 0 ? (
@@ -122,7 +122,7 @@ export function CatalogPage() {
             />
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {result.items.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}
@@ -135,7 +135,7 @@ export function CatalogPage() {
 
       <Modal open={mobileFilters} onClose={() => setMobileFilters(false)} title="Filtros">
         <CatalogFilters {...filtersProps} />
-        <div className="mt-8 sticky bottom-0 bg-white pt-4">
+        <div className="sticky -bottom-6 mt-8 bg-white pb-2 pt-4">
           <Button className="w-full" onClick={() => setMobileFilters(false)}>
             Ver {result.total} {result.total === 1 ? 'producto' : 'productos'}
           </Button>
