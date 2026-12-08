@@ -67,7 +67,8 @@ function Promises() {
 
 export function HomePage() {
   usePageMeta(null, 'NOVARA: tecnología, accesorios y electrónica premium. Compra online con envío a todo el país.');
-  const products = useDb((s) => s.products.filter((p) => !p.archived));
+  const allProducts = useDb((s) => s.products);
+const products = allProducts.filter((p) => !p.archived);
   const featured = products.filter((p) => p.featured).slice(0, 4);
   const offers = products.filter((p) => p.offer).slice(0, 4);
   const bestsellers = [...products].sort((a, b) => b.sales - a.sales).slice(0, 4);
