@@ -28,8 +28,10 @@ export interface Product {
   specs: Record<string, string>;
   tags: string[];
   variants: Variant[];
-  /** Par de tonos para el placeholder visual. */
+  /** Par de tonos para el fondo mientras carga la foto (o si falla). */
   palette: [string, string];
+  /** URLs de fotografías (opcional). Si falta, se usan fotos de demostración generadas por slug. */
+  images?: string[];
   /** Cantidad de unidades vendidas: alimenta "más vendidos" y el orden por popularidad. */
   sales: number;
   featured: boolean;

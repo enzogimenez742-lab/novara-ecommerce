@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Truck, PackageSearch } from 'lucide-react';
 import { useDb } from '@/store/db';
@@ -31,7 +32,7 @@ function Hero() {
           <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-violet-200/40 blur-3xl" aria-hidden />
           {featured ? (
             <Link to={`/producto/${featured.slug}`} className="group block">
-              <ProductImage product={featured} className="aspect-[4/5] rounded-[2.5rem] shadow-lift transition duration-700 group-hover:-translate-y-2" />
+              <ProductImage product={featured} priority className="aspect-[4/5] rounded-[2.5rem] shadow-lift transition duration-700 group-hover:-translate-y-2" />
             </Link>
           ) : (
             <div className="aspect-[4/5] rounded-[2.5rem] bg-neutral-200" aria-hidden />
@@ -67,11 +68,13 @@ function Promises() {
 
 export function HomePage() {
   usePageMeta(null, 'NOVARA: tecnología, accesorios y electrónica premium. Compra online con envío a todo el país.');
+  // El selector devuelve la referencia estable del store; el filtrado va en useMemo
+  // (si no, zustand v5 detecta un snapshot nuevo en cada render y entra en bucle infinito).
   const allProducts = useDb((s) => s.products);
-const products = allProducts.filter((p) => !p.archived);
-  const featured = products.filter((p) => p.featured).slice(0, 4);
-  const offers = products.filter((p) => p.offer).slice(0, 4);
-  const bestsellers = [...products].sort((a, b) => b.sales - a.sales).slice(0, 4);
+  const products = useMemo(() => allProducts.filter((p) => !p.archived), [allProducts]);
+  const featured = useMemo(() => products.filter((p) => p.featured).slice(0, 4), [products]);
+  const offers = useMemo(() => products.filter((p) => p.offer).slice(0, 4), [products]);
+  const bestsellers = useMemo(() => [...products].sort((a, b) => b.sales - a.sales).slice(0, 4), [products]);
 
   return (
     <>

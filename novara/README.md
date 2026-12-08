@@ -99,3 +99,7 @@ React 18 · TypeScript · Vite · Tailwind CSS · React Router · Zustand · luc
 - Imágenes de marcador en lugar de fotografías.
 
 Para pasar a producción, el plan de migración a Supabase (base de datos, autenticación, políticas de acceso y transacciones de pedido) está en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
+
+
+## Imágenes
+Las fotos de productos son de demostración (picsum.photos, una por producto y vista). Para usar fotos propias, agregá `images: ['https://…', …]` a cada producto en `src/data/seed.ts`; el degradado de `palette` queda como fondo de carga y de respaldo.

@@ -130,12 +130,7 @@ export const DEMO_PRODUCTS: Product[] = [
     id: 'p-010', slug: 'lampara-lumen-smart', name: 'Lámpara Lumen Smart', brand: 'Lumen', category: 'hogar',
     price: 98000,
     description: 'Luz regulable de 16 millones de colores, compatible con control por voz y programación de escenas.',
-    specs: {
-  Potencia: '9 W',
-  Colores: '16 millones',
-  Conectividad: 'Wifi',
-  'Vida útil': '25.000 h'
-},
+    specs: { Potencia: '9 W', Colores: '16 millones', Conectividad: 'Wifi', 'Vida útil': '25.000 h' },
     tags: ['control por voz'],
     variants: [{ id: 'v-010a', label: 'Blanca', priceDelta: 0, stock: 18 }],
     palette: ['#fde68a', '#78350f'], sales: 121, featured: false, offer: false, archived: false, createdAt: now,

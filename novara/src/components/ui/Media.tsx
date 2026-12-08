@@ -1,28 +1,43 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { currency } from '@/lib/money';
 import type { Product } from '@/types';
 
+/** Foto de demostración estable por producto y posición (picsum.photos). Reemplazable con `product.images`. */
+export const productPhoto = (product: Pick<Product, 'slug' | 'images'>, index = 0, size = 800): string =>
+  product.images?.[index] ?? `https://picsum.photos/seed/novara-${product.slug}-${index}/${size}/${size}`;
+
 /**
- * Placeholder fotográfico generado con la paleta del producto.
- * Reemplazar por <img> cuando existan fotografías (ver README, sección "Imágenes").
- * `shade` permite variar el tono para simular una galería.
+ * Fotografía del producto con degradado de la paleta como fondo mientras carga
+ * o si la imagen falla (así nunca queda un hueco roto). `shade` es el índice de la foto en la galería.
  */
-export function ProductImage({ product, shade = 0, className }: { product: Pick<Product, 'name' | 'palette'>; shade?: number; className?: string }) {
+export function ProductImage({ product, shade = 0, className, priority = false }: { product: Pick<Product, 'name' | 'palette' | 'slug' | 'images'>; shade?: number; className?: string; priority?: boolean }) {
   const [from, to] = product.palette;
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const angle = 120 + shade * 35;
   return (
-    <div
-      role="img"
-      aria-label={`Imagen de ${product.name}`}
-      className={cn('relative overflow-hidden', className)}
-      style={{ background: `linear-gradient(${angle}deg, ${from} 0%, ${to} 100%)` }}
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]" />
-      <span className="absolute inset-0 flex items-center justify-center font-display text-7xl font-extrabold text-white/25 select-none">
-        {product.name.charAt(0)}
-      </span>
+    <div className={cn('relative overflow-hidden', className)} style={{ background: `linear-gradient(${angle}deg, ${from} 0%, ${to} 100%)` }}>
+      {!failed && (
+        <img
+          key={`${product.slug}-${shade}`}
+          src={productPhoto(product, shade)}
+          alt={`${product.name}${shade ? `, vista ${shade + 1}` : ''}`}
+          width={800}
+          height={800}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={cn('absolute inset-0 h-full w-full object-cover transition-opacity duration-500', loaded ? 'opacity-100' : 'opacity-0')}
+        />
+      )}
+      {(failed || !loaded) && (
+        <span aria-hidden className="absolute inset-0 flex select-none items-center justify-center font-display text-7xl font-extrabold text-white/25">
+          {product.name.charAt(0)}
+        </span>
+      )}
     </div>
   );
 }
